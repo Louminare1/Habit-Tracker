@@ -8,11 +8,11 @@ A simple habit tracking desktop application with PyQt6 GUI.
 habit-tracker/
 ├── src/
 │   ├── database/
-│   │   └── habit_db.py    # Database operations (renamed from __init__.py)
+│   │   └── habit_db.py    # Database operations 
 │   ├── models/
-│   │   └── habit_service.py  # Business logic (optional - not used in pure CRUD mode)
+│   │   └── habit_service.py  # Business logic 
 │   └── ui/
-│       └── habit_ui.py    # Desktop interface (renamed from desktop_app.py)
+│       └── habit_ui.py    # Desktop interface 
 ├── data/
 │   └── habits.db          # SQLite database
 ├── main.py                # Main program entry point
@@ -56,10 +56,10 @@ Uses SQLite with two tables:
 
 ## Architecture
 
-**Pure CRUD Mode** (Current):
+**Pure CRUD ** (Current):
 - **Database Layer** (`habit_db.py`): Direct SQLite operations via `db_manager`
 - **UI Layer** (`habit_ui.py`): PyQt6 desktop interface with direct database calls
-- **Models Layer** (`habit_service.py`): Not used in pure CRUD mode
+- **Models Layer** (`habit_service.py`): Not used in pure CRUD 
 
 The application follows a simple architecture with the UI directly calling database methods for all CRUD operations. No business logic or calculations are performed - just raw data display and manipulation.
 
