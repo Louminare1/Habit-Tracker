@@ -1,5 +1,5 @@
 from datetime import datetime, date
-from database import db_manager
+from database.habit_db import db_manager
 
 class HabitService:
     
