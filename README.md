@@ -37,15 +37,14 @@ habit-tracker/
 ├── src/
 │   ├── database/
 │   │   └── habit_db.py    # Database operations and SQLite management
-│   ├── models/
-│   │   └── habit_service.py  # Business logic layer
 │   └── ui/
 │       └── habit_ui.py    # PyQt6 desktop interface
 ├── data/
 │   └── habits.db          # SQLite database file
 ├── main.py                # Main program entry point
 ├── requirements.txt       # Project dependencies
-└── README.md             # Project documentation
+├── README.md             # Project documentation
+└── habit-tracker-screenshot.png  # Application screenshot
 ```
 
 ### Database Schema
@@ -65,18 +64,16 @@ habit-tracker/
 - note (Optional notes)
 
 ### Architecture
-The application follows a layered architecture pattern:
+The application follows a simple two-layer architecture pattern:
 
 - **Database Layer** (`habit_db.py`): Handles all SQLite operations via the `db_manager` class
-- **UI Layer** (`habit_ui.py`): PyQt6 desktop interface managing user interactions and display
-- **Models Layer** (`habit_service.py`): Business logic and data processing (extensible for future features)
+- **UI Layer** (`habit_ui.py`): PyQt6 desktop interface with direct database calls for CRUD operations
 - **Main Entry** (`main.py`): Application startup and initialization
 
 ### Key Components
 - **`main.py`**: Application entry point that initializes the GUI
 - **`src/ui/habit_ui.py`**: Main window implementation with form and table layout
 - **`src/database/habit_db.py`**: Database manager with CRUD operations like `add_habit()`, `get_all_habits()`, `deactivate_habit()`
-- **`src/models/habit_service.py`**: Service layer for business logic (prepared for future enhancements)
 
 ## Installation and Usage
 
