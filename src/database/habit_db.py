@@ -62,11 +62,6 @@ class DatabaseManager:
         
         return self.conn.execute(stmt).fetchall()
 
-    def get_habit_by_id(self, habit_id):
-        stmt = "SELECT * FROM habits WHERE habit_id = ? AND active = 1"
-        row = self.conn.execute(stmt, (habit_id,)).fetchone()
-        return row
-
     def log_habit_for_date(self, habit_id, target_date, status=1, note=""):
         try:
             stmt = "INSERT OR REPLACE INTO logs (habit_id, date, status, note) VALUES (?, ?, ?, ?)"
@@ -75,14 +70,6 @@ class DatabaseManager:
             return True
         except sqlite3.Error:
             return False
-
-    def get_logs_for_habit(self, habit_id, limit=None):
-        if limit:
-            stmt = "SELECT * FROM logs WHERE habit_id = ? ORDER BY date DESC LIMIT ?"
-            return self.conn.execute(stmt, (habit_id, limit)).fetchall()
-        else:
-            stmt = "SELECT * FROM logs WHERE habit_id = ? ORDER BY date DESC"
-            return self.conn.execute(stmt, (habit_id,)).fetchall()
 
     def get_habit_status_for_date(self, habit_id, target_date):
         stmt = "SELECT status FROM logs WHERE habit_id = ? AND date = ?"
@@ -97,9 +84,5 @@ class DatabaseManager:
             return True
         except sqlite3.Error:
             return False
-
-    def close(self):
-        if self.conn:
-            self.conn.close()
 
 db_manager = DatabaseManager()
